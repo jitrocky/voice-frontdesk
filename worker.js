@@ -60,7 +60,6 @@ input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:0;box-sizin
 <input id="note">
 <button id="book" style="font-size:16px;padding:10px 20px"></button>
 <a id="mailto" href="#"></a>
-<p class="small" id="foot"></p>
 </main>
 <script>
 var I18N = {
@@ -76,9 +75,8 @@ var I18N = {
     booked:function(n,p){return '收到了，'+n+'。预约已发到老余邮箱，他会打 '+p+' 联系您。谢谢。'},
     bookedMailto:function(n,p){return '收到了，'+n+'。请再点下面橙色按钮，用邮件把预约发给老余，他会打 '+p+' 联系您。'},
     mailtoBtn:'✉️ 点此用邮件发送预约给老余',
-    foot:'语音用浏览器免费识别与合成（男声优先）。投资有风险，不构成投资建议。',
     hotTitle:'👇 不知道问什么？点一个热门问题',
-    hot:['寿险要买多少保额？','定期和终身哪个好？','重疾险有必要吗？','FHSA是什么？今年还能开吗？','TFSA还是RRSP先放？','RESP教育储蓄补贴多少？','房贷续约要注意什么？','固定利率还是浮动利率？','兼职做Primerica怎么样？','基金费用高吗？','CPP和OAS退休能领多少？','怎么预约免费分析？']
+    hot:['寿险要买多少保额？','定期和终身哪个好？','重疾险有必要吗？','FHSA是什么？今年还能开吗？','TFSA还是RRSP先放？','RESP教育储蓄补贴多少？','房贷续约要注意什么？','固定利率还是浮动利率？','基金费用高吗？','CPP和OAS退休能领多少？','怎么预约免费分析？']
   },
   en: {
     htmlLang:'en', speechLang:'en-CA',
@@ -92,9 +90,8 @@ var I18N = {
     booked:function(n,p){return 'Got it, '+n+'. Your booking was emailed to Laoyu; he will call you at '+p+'. Thank you.'},
     bookedMailto:function(n,p){return 'Got it, '+n+'. Please tap the orange button below to email your booking to Laoyu; he will call you at '+p+'.'},
     mailtoBtn:'✉️ Tap to email your booking to Laoyu',
-    foot:'Voice uses free browser speech recognition and synthesis (male voice preferred). Investing involves risk; this is not investment advice.',
     hotTitle:'👇 Not sure what to ask? Tap a popular question',
-    hot:['How much coverage do I need?','Term vs whole life, which is better?','Do I need critical illness insurance?','What is FHSA? Can I still open one this year?','TFSA or RRSP first?','RESP education savings grants?','Mortgage renewal tips?','Fixed or variable rate?','Part time with Primerica?','Fund fees explained?','CPP and OAS in retirement?','How to book a free analysis?']
+    hot:['How much coverage do I need?','Term vs whole life, which is better?','Do I need critical illness insurance?','What is FHSA? Can I still open one this year?','TFSA or RRSP first?','RESP education savings grants?','Mortgage renewal tips?','Fixed or variable rate?','Fund fees explained?','CPP and OAS in retirement?','How to book a free analysis?']
   },
   fr: {
     htmlLang:'fr', speechLang:'fr-CA',
@@ -108,9 +105,8 @@ var I18N = {
     booked:function(n,p){return 'Bien reçu, '+n+'. Votre réservation a été envoyée par courriel à Laoyu; il vous appellera au '+p+'. Merci.'},
     bookedMailto:function(n,p){return 'Bien reçu, '+n+'. Touchez le bouton orange ci-dessous pour envoyer votre réservation par courriel à Laoyu; il vous appellera au '+p+'.'},
     mailtoBtn:'✉️ Touchez pour envoyer la réservation par courriel',
-    foot:'La voix utilise la reconnaissance et la synthèse gratuites du navigateur (voix masculine en priorité). Tout placement comporte des risques; ceci ne constitue pas un conseil en placement.',
     hotTitle:'👇 Vous ne savez pas quoi demander? Touchez une question populaire',
-    hot:['Combien d\\'assurance me faut-il?','Temporaire ou permanente?','Maladie grave, est-ce nécessaire?','Qu\\'est-ce que le FHSA?','CELI ou REER en premier?','REEE pour les études des enfants?','Renouvellement hypothèque, quoi vérifier?','Taux fixe ou taux variable?','Temps partiel avec Primerica?','Frais de fonds expliqués?','QPP et sécurité de la vieillesse?','Comment réserver une analyse gratuite?']
+    hot:['Combien d\\'assurance me faut-il?','Temporaire ou permanente?','Maladie grave, est-ce nécessaire?','Qu\\'est-ce que le FHSA?','CELI ou REER en premier?','REEE pour les études des enfants?','Renouvellement hypothèque, quoi vérifier?','Taux fixe ou taux variable?','Frais de fonds expliqués?','QPP et sécurité de la vieillesse?','Comment réserver une analyse gratuite?']
   }
 };
 
@@ -175,7 +171,6 @@ function applyLang(next, greet){
   document.getElementById('phone').placeholder = t().phonePh;
   document.getElementById('note').placeholder = t().notePh;
   document.getElementById('book').textContent = t().book;
-  document.getElementById('foot').textContent = t().foot;
   document.querySelectorAll('.langs button').forEach(function(b){
     b.classList.toggle('sel', b.getAttribute('data-lang') === lang);
   });
@@ -735,48 +730,6 @@ export const rules = [
       "zh": "自雇没有公司养老金和团体保险，退休和保障全靠自己安排，TFSA、RRSP、个人寿险和伤残险更重要。收入不稳定，备用金要留更多。预约可以按自雇情况做一份计划。",
       "en": "Self-employed people have no workplace pension or group insurance, so retirement and protection are entirely self-arranged; TFSA, RRSP, personal life and disability insurance matter more. With variable income, keep a larger emergency fund. Book a plan built for self-employment.",
       "fr": "Les travailleurs autonomes n'ont ni pension d'employeur ni assurance collective; retraite et protection reposent entièrement sur eux. CELI, REER, assurance vie et invalidité personnelles comptent davantage. Avec un revenu variable, gardez un plus gros fonds d'urgence."
-    }
-  },
-  {
-    "k": [
-      "兼职",
-      "primerica招募",
-      "加入primerica",
-      "join primerica",
-      "part time",
-      "temps partiel",
-      "recrutement"
-    ],
-    "a": {
-      "zh": "Primerica可以兼职做，自己安排时间，帮家庭做财务分析、卖寿险和基金，收入是佣金制，做多少拿多少，不保证收入。要考牌照，公司有培训。想了解适不适合您，留电话老余跟您聊聊真实情况。",
-      "en": "You can do Primerica part-time on your own schedule, helping families with financial analysis, life insurance and mutual funds. Income is commission-based; you earn what you produce and income is not guaranteed. Licensing exams are required and training is provided. Leave your number and Laoyu will explain the reality honestly.",
-      "fr": "On peut faire Primerica à temps partiel selon son horaire, en aidant les familles avec l'analyse financière, l'assurance vie et les fonds communs. Le revenu est à commission, sans garantie. Des examens de permis sont requis et une formation est offerte."
-    }
-  },
-  {
-    "k": [
-      "招募赚钱",
-      "能赚多少",
-      "how much can i earn",
-      "combien gagner"
-    ],
-    "a": {
-      "zh": "做Primerica能赚多少看您投入时间和客户量，佣金制，没有底薪，不保证收入。有人当副业多一份收入，有人做成主业。老余会把费用、考试、时间投入都讲清楚，您再决定。",
-      "en": "Earnings with Primerica depend on time invested and clients served; it is commission-based with no base salary and no guaranteed income. Some treat it as side income, others build it into a career. Laoyu will explain costs, exams and time commitment clearly before you decide.",
-      "fr": "Les gains avec Primerica dépendent du temps investi et des clients; c'est à commission, sans salaire de base ni revenu garanti. Certains en font un revenu d'appoint, d'autres une carrière. Laoyu expliquera coûts, examens et temps requis avant votre décision."
-    }
-  },
-  {
-    "k": [
-      "考牌照",
-      "考试",
-      "licensing exam",
-      "examen de permis"
-    ],
-    "a": {
-      "zh": "卖寿险要考寿险牌照，卖基金要考基金课程并注册，公司有培训和备考支持。考试费用和时间投入预约时老余会一项项告诉您，不会先收钱再说。",
-      "en": "Selling life insurance requires a life licence; selling mutual funds requires a fund course and registration. Training and exam support are provided. Laoyu will itemize exam costs and time commitment when you book; nothing is charged upfront without explanation.",
-      "fr": "Vendre de l'assurance vie exige un permis vie; vendre des fonds communs exige un cours sur les fonds et une inscription. Formation et soutien aux examens sont offerts. Laoyu détaillera coûts et temps requis lors de la réservation."
     }
   },
   {
