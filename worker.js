@@ -32,6 +32,10 @@ button.on{background:#ef4444}
 #log{text-align:left;background:#ffffff22;border-radius:16px;padding:16px;min-height:180px;max-height:320px;overflow:auto;margin:20px 0;white-space:pre-wrap}
 input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:0;box-sizing:border-box;font-size:16px}
 .small{opacity:.8;font-size:14px}
+.hot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.hot button{font-size:14px;padding:9px 14px;background:#ffffff2b;border:1px solid #ffffff55}
+.hot button:active{background:#22c55e}
+#hotTitle{margin:18px 0 4px;font-size:16px;opacity:.95}
 #mailto{display:none;margin:14px 0;padding:14px;border-radius:12px;background:#f59e0b;color:#111;font-weight:700;text-decoration:none}
 </style>
 </head>
@@ -45,6 +49,8 @@ input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:0;box-sizin
 <h1 id="title"></h1>
 <p id="sub"></p>
 <button id="call"></button>
+<h3 id="hotTitle"></h3>
+<div class="hot" id="hot"></div>
 <div id="log"></div>
 <input id="text">
 <button id="send" style="font-size:16px;padding:10px 20px"></button>
@@ -70,7 +76,9 @@ var I18N = {
     booked:function(n,p){return '收到了，'+n+'。预约已发到老余邮箱，他会打 '+p+' 联系您。谢谢。'},
     bookedMailto:function(n,p){return '收到了，'+n+'。请再点下面橙色按钮，用邮件把预约发给老余，他会打 '+p+' 联系您。'},
     mailtoBtn:'✉️ 点此用邮件发送预约给老余',
-    foot:'语音用浏览器免费识别与合成（男声优先）。投资有风险，不构成投资建议。'
+    foot:'语音用浏览器免费识别与合成（男声优先）。投资有风险，不构成投资建议。',
+    hotTitle:'👇 不知道问什么？点一个热门问题',
+    hot:['寿险要买多少保额？','定期和终身哪个好？','重疾险有必要吗？','FHSA是什么？今年还能开吗？','TFSA还是RRSP先放？','RESP教育储蓄补贴多少？','房贷续约要注意什么？','固定利率还是浮动利率？','兼职做Primerica怎么样？','基金费用高吗？','CPP和OAS退休能领多少？','怎么预约免费分析？']
   },
   en: {
     htmlLang:'en', speechLang:'en-CA',
@@ -84,7 +92,9 @@ var I18N = {
     booked:function(n,p){return 'Got it, '+n+'. Your booking was emailed to Laoyu; he will call you at '+p+'. Thank you.'},
     bookedMailto:function(n,p){return 'Got it, '+n+'. Please tap the orange button below to email your booking to Laoyu; he will call you at '+p+'.'},
     mailtoBtn:'✉️ Tap to email your booking to Laoyu',
-    foot:'Voice uses free browser speech recognition and synthesis (male voice preferred). Investing involves risk; this is not investment advice.'
+    foot:'Voice uses free browser speech recognition and synthesis (male voice preferred). Investing involves risk; this is not investment advice.',
+    hotTitle:'👇 Not sure what to ask? Tap a popular question',
+    hot:['How much coverage do I need?','Term vs whole life, which is better?','Do I need critical illness insurance?','What is FHSA? Can I still open one this year?','TFSA or RRSP first?','RESP education savings grants?','Mortgage renewal tips?','Fixed or variable rate?','Part time with Primerica?','Fund fees explained?','CPP and OAS in retirement?','How to book a free analysis?']
   },
   fr: {
     htmlLang:'fr', speechLang:'fr-CA',
@@ -98,7 +108,9 @@ var I18N = {
     booked:function(n,p){return 'Bien reçu, '+n+'. Votre réservation a été envoyée par courriel à Laoyu; il vous appellera au '+p+'. Merci.'},
     bookedMailto:function(n,p){return 'Bien reçu, '+n+'. Touchez le bouton orange ci-dessous pour envoyer votre réservation par courriel à Laoyu; il vous appellera au '+p+'.'},
     mailtoBtn:'✉️ Touchez pour envoyer la réservation par courriel',
-    foot:'La voix utilise la reconnaissance et la synthèse gratuites du navigateur (voix masculine en priorité). Tout placement comporte des risques; ceci ne constitue pas un conseil en placement.'
+    foot:'La voix utilise la reconnaissance et la synthèse gratuites du navigateur (voix masculine en priorité). Tout placement comporte des risques; ceci ne constitue pas un conseil en placement.',
+    hotTitle:'👇 Vous ne savez pas quoi demander? Touchez une question populaire',
+    hot:['Combien d\\'assurance me faut-il?','Temporaire ou permanente?','Maladie grave, est-ce nécessaire?','Qu\\'est-ce que le FHSA?','CELI ou REER en premier?','REEE pour les études des enfants?','Renouvellement hypothèque, quoi vérifier?','Taux fixe ou taux variable?','Temps partiel avec Primerica?','Frais de fonds expliqués?','QPP et sécurité de la vieillesse?','Comment réserver une analyse gratuite?']
   }
 };
 
@@ -166,6 +178,15 @@ function applyLang(next, greet){
   document.getElementById('foot').textContent = t().foot;
   document.querySelectorAll('.langs button').forEach(function(b){
     b.classList.toggle('sel', b.getAttribute('data-lang') === lang);
+  });
+  document.getElementById('hotTitle').textContent = t().hotTitle;
+  var hotEl = document.getElementById('hot');
+  hotEl.innerHTML = '';
+  t().hot.forEach(function(q){
+    var b = document.createElement('button');
+    b.textContent = q;
+    b.onclick = function(){ ask(q); };
+    hotEl.appendChild(b);
   });
   if (greet) speak(t().greet);
 }
