@@ -1,0 +1,12 @@
+name = "voice-frontdesk"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+routes = [{ pattern = "frontdesk.rockyu.ca", custom_domain = true }]
+
+# 预约邮件通知（免费）：Worker 用 send_email 绑定发到 yhjnk2019@gmail.com
+# 前提：Cloudflare 后台 rockyu.ca -> Email -> Email Routing 里，
+# yhjnk2019@gmail.com 已是「已验证的接收地址」（destination address）。
+# 没验证/没绑定时页面自动走 mailto 兜底，不丢预约。
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "yhjnk2019@gmail.com"
